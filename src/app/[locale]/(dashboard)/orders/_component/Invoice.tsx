@@ -69,34 +69,14 @@ const Invoice = ({ rowData }: any) => {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      /* Compact the printed invoice without cutting off totals for longer orders. */
+      /* Keep the printed page at the same sizes/spacing as the on-screen
+         preview — only let the page grow to a 2nd sheet for longer orders
+         instead of shrinking everything down to near-unreadable text. */
       .invoice-page {
-        padding: 1.5mm !important;
-        font-size: 5px !important;
+        width: 102mm !important;
+        min-height: 0 !important;
+        height: auto !important;
       }
-      .invoice-header { margin-bottom: 0.5mm !important; }
-      .invoice-header > div:first-child { font-size: 7px !important; }
-      .invoice-header > div:not(:first-child) { font-size: 5px !important; }
-      .invoice-barcode { padding: 0.4mm 0 0 !important; margin-bottom: 0.5mm !important; }
-      .invoice-barcode svg { height: 20px !important; width: 105px !important; }
-      .invoice-barcode svg text { font-size: 5px !important; }
-      .invoice-barcode > div { font-size: 5px !important; }
-      .invoice-customer { margin-bottom: 0.5mm !important; }
-      .invoice-customer > div { font-size: 5px !important; line-height: 1.03 !important; }
-      .invoice-customer > div:nth-child(2) { font-size: 6px !important; }
-      .invoice-items { width: 100% !important; table-layout: fixed; font-size: 5px !important; }
-      .invoice-items th, .invoice-items td { padding-top: 0.3mm !important; padding-bottom: 0.3mm !important; }
-      .invoice-items th { font-size: 4.8px !important; }
-      .invoice-items th:nth-child(1), .invoice-items td:nth-child(1) { width: 6% !important; }
-      .invoice-items th:nth-child(2), .invoice-items td:nth-child(2) { width: 14% !important; white-space: nowrap; }
-      .invoice-items th:nth-child(3), .invoice-items td:nth-child(3) { width: 38% !important; }
-      .invoice-items th:nth-child(4), .invoice-items td:nth-child(4) { width: 8% !important; white-space: nowrap; }
-      .invoice-items th:nth-child(5), .invoice-items td:nth-child(5) { width: 17% !important; white-space: nowrap; }
-      .invoice-items th:nth-child(6), .invoice-items td:nth-child(6) { width: 17% !important; white-space: nowrap; }
-      .invoice-items td:nth-child(3) { line-height: 1.1 !important; }
-      .invoice-totals { margin-top: 0.5mm !important; padding-top: 0.3mm !important; }
-      .invoice-totals > div { padding-top: 0.1mm !important; padding-bottom: 0.1mm !important; font-size: 5px !important; }
-      .invoice-footer { margin-top: 0.5mm !important; padding-top: 0.3mm !important; font-size: 5px !important; }
     `,
   });
 
