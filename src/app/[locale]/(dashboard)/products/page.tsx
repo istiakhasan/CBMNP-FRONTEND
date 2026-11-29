@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import GbTable from "@/components/GbTable";
 import {
   Checkbox,
@@ -32,14 +32,23 @@ const Page = () => {
   const local = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pageFromUrl = Math.max(1, Number(searchParams.get("page")) || 1);
+  const sizeFromUrl = Math.max(1, Number(searchParams.get("limit")) || 10);
   const [updateProduct] = useUpdateProductMutation();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const query: Record<string, any> = {};
-  const [page, setPage] = useState<number>(() => Math.max(1, Number(searchParams.get("page")) || 1));
-  const [size, setSize] = useState<number>(() => Math.max(1, Number(searchParams.get("limit")) || 10));
+  const [page, setPage] = useState<number>(pageFromUrl);
+  const [size, setSize] = useState<number>(sizeFromUrl);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [rowData, setRowData] = useState<any[]>([]);
+
+  // The page component can stay mounted when browser history restores this route.
+  // Keep its local state aligned with the page and limit present in the URL.
+  useEffect(() => {
+    setPage(pageFromUrl);
+    setSize(sizeFromUrl);
+  }, [pageFromUrl, sizeFromUrl]);
   query["page"] = page;
   query["limit"] = size;
   query["searchTerm"] = searchTerm;
