@@ -379,6 +379,7 @@ const Page = () => {
               <StatsContainer />
             </div>
             <Pagination
+              current={page}
               pageSize={size}
               total={data?.meta?.total}
               onChange={(page, pageSize) => {
