@@ -12,7 +12,7 @@ import {
   Popover,
   Switch,
 } from "antd";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   useDeleteProductByIdMutation,
   useGetAllProductQuery,
@@ -30,11 +30,13 @@ import { getUserInfo } from "@/service/authService";
 import OrderSearch from "@/components/OrderSearch";
 const Page = () => {
   const local = useLocale();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [updateProduct] = useUpdateProductMutation();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const query: Record<string, any> = {};
-  const [page, setPage] = useState<number>(1);
-  const [size, setSize] = useState<number>(10);
+  const [page, setPage] = useState<number>(() => Math.max(1, Number(searchParams.get("page")) || 1));
+  const [size, setSize] = useState<number>(() => Math.max(1, Number(searchParams.get("limit")) || 10));
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [rowData, setRowData] = useState<any[]>([]);
@@ -46,7 +48,6 @@ const Page = () => {
     refetchOnMountOrArgChange: true,
   });
   const [deleteBrandHandle] = useDeleteProductByIdMutation();
-  const router = useRouter(); 
   const [open, setOpen] = useState(false);
   const userInfo: any = getUserInfo();
   const { data: userData, isLoading: getUserLoading } = useGetUserByIdQuery({
@@ -245,9 +246,16 @@ const Page = () => {
       ),
     },
   ];
-  const onPaginationChange = (page: number, pageSize: number) => {
-    setPage(page);
-    setSize(pageSize);
+  const updateListingUrl = (nextPage: number, nextSize: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", String(nextPage));
+    params.set("limit", String(nextSize));
+    router.replace(`/${local}/products?${params.toString()}`);
+  };
+  const onPaginationChange = (nextPage: number, nextSize: number) => {
+    setPage(nextPage);
+    setSize(nextSize);
+    updateListingUrl(nextPage, nextSize);
   };
   const onSelectChange = (newSelectedRowKeys: any) => {
     const selectedRows = data?.data?.filter((item: any) =>
@@ -306,6 +314,7 @@ const Page = () => {
               setSearchTerm={(value: string) => {
                 setSearchTerm(value);
                 setPage(1);
+                updateListingUrl(1, size);
               }}
               searchTerm={searchTerm}
             />
@@ -364,14 +373,12 @@ const Page = () => {
               pageSize={size}
               total={data?.meta?.total}
               onChange={(page, pageSize) => {
-                setPage(page);
-                setSize(pageSize);
+                onPaginationChange(page, pageSize);
               }}
               showSizeChanger={true} // must be true if you want to allow changing page size
               pageSizeOptions={["5", "10", "20", "100", "500"]} // <-- options go here
               onShowSizeChange={(current, pageSize) => {
-                setPage(1); // usually reset to first page
-                setSize(pageSize);
+                onPaginationChange(1, pageSize);
               }}
             />
           </div>
