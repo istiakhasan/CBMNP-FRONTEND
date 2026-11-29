@@ -14,6 +14,8 @@ export const routePermissionMap: RoutePermission[] = [
   { href: "/inventory/adjustments", requiredPermission: "Inventory" },
   { href: "/inventory/transfers", requiredPermission: "Inventory" },
   { href: "/inventory/valuation", requiredPermission: "Inventory" },
+  { href: "/inventory/historical-stock", requiredPermission: "Inventory" },
+  { href: "/reports/sales-stock-report", requiredPermission: "Inventory" },
 
   { href: "/products", requiredPermission: "Products" },
 

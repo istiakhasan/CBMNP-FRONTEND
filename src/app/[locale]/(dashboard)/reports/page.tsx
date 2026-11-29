@@ -160,6 +160,15 @@ export default function CentralReportsHub() {
       color: "indigo",
     },
     {
+      title: "Sales & Stock Report",
+      description: "Date-wise or month-wise opening stock, receipts, sales, closing quantity and stock value.",
+      category: "inventory",
+      href: `/${local}/reports/sales-stock-report`,
+      icon: <InboxOutlined />,
+      tag: "Inventory & Sales",
+      color: "blue",
+    },
+    {
       title: "Low Stock & Reorder Forecasting",
       description: "Items approaching minimum threshold with stockout warnings and PO suggestions.",
       category: "inventory",

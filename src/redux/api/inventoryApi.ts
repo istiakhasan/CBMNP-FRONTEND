@@ -35,6 +35,14 @@ export const inventoryApi = baseApi.injectEndpoints({
       }),
       providesTags: [tagTypes.inventory],
     }),
+    historicalStock: build.query({
+      query: (arg) => ({
+        url: "/inventory/historical-stock",
+        method: "GET",
+        params: arg,
+      }),
+      providesTags: [tagTypes.inventory],
+    }),
     loadStockByProductIdAndLocationId: build.query({
       query: (arg) => ({
         url: "/inventory/getbywarehouseproduct",
@@ -80,4 +88,5 @@ export const {
     useUpdateInventoryMutation,
     useRevalidateStockMutation,
     useWarehouseWiseProductStockQuery
+    ,useHistoricalStockQuery
 } = inventoryApi;

@@ -113,6 +113,10 @@ const GbSidebar = () => {
           href: "/inventory/valuation",
           title: "Valuation & Low Stock",
         },
+        {
+          href: "/inventory/historical-stock",
+          title: "Historical Stock",
+        },
       ],
     },
     {
@@ -486,6 +490,10 @@ const GbSidebar = () => {
         {
           href: "/reports/inventory-valuation-report",
           title: "Inventory Valuation & Aging",
+        },
+        {
+          href: "/reports/sales-stock-report",
+          title: "Sales & Stock Report",
         },
         {
           href: "/reports/customer-aging-report",

@@ -177,6 +177,14 @@ export const menuItem: MenuItem[] = [
 					</Link>
 				),
 			},
+			{
+				key: "/inventory/historical-stock",
+				label: (
+					<Link className=" text-[14px]" href={"/inventory/historical-stock"}>
+						Historical Stock
+					</Link>
+				),
+			},
 		],
 	},
 	{
