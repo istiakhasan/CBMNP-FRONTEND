@@ -34,7 +34,14 @@ export const categoryApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [tagTypes.mainCategory],
     }),
-    
+    loadAllCategoryOptions: build.query({
+      query: () => ({
+        url: "/category/options",
+        method: "GET",
+      }),
+      providesTags: [tagTypes.mainCategory],
+    }),
+
   }),
 });
 
@@ -42,5 +49,6 @@ export const {
     useGetAllMainCategoryQuery,
     useCreateMainCategoryMutation,
     useUpdateCategoryMutation,
-    useDeleteCategoryMutation
+    useDeleteCategoryMutation,
+    useLoadAllCategoryOptionsQuery
 } = categoryApi;
