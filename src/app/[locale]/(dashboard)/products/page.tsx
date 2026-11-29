@@ -303,9 +303,11 @@ const Page = () => {
     
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <OrderSearch
-              setSearchTerm={setSearchTerm}
+              setSearchTerm={(value: string) => {
+                setSearchTerm(value);
+                setPage(1);
+              }}
               searchTerm={searchTerm}
-              placeholder="Search"
             />
             {permission?.includes("Add Products") && (
                 <button onClick={() => router.push(`/${local}/products/add-product`)} className="bg-[#4F8A6D] text-[#fff] font-bold text-[12px]  px-[20px] py-[5px]">

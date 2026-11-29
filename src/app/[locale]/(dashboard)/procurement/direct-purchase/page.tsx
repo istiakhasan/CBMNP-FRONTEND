@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useDeferredValue, useState } from "react";
 import {
   Table,
   Button,
@@ -45,6 +45,8 @@ export default function DirectPurchasePage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [detailsModal, setDetailsModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<any>(null);
+  const [productSearch, setProductSearch] = useState("");
+  const deferredProductSearch = useDeferredValue(productSearch);
 
   // Dynamic products in cart for direct purchase
   const [cartItems, setCartItems] = useState<
@@ -66,7 +68,10 @@ export default function DirectPurchasePage() {
   });
   const { data: supplierData } = useGetAllSupplierOptionsQuery(undefined);
   const { data: warehouseData } = useLoadAllWarehouseQuery(undefined);
-  const { data: productsData } = useGetAllProductQuery({ limit: "300" });
+  const { data: productsData, isFetching: isProductsFetching } = useGetAllProductQuery({
+    limit: "300",
+    searchTerm: deferredProductSearch,
+  });
 
   // Mutations
   const [createDirectPurchase, { isLoading: isSubmitting }] = useCreateDirectPurchaseMutation();
@@ -378,8 +383,10 @@ export default function DirectPurchasePage() {
               showSearch
               className="w-full"
               value={null}
+              loading={isProductsFetching}
+              filterOption={false}
+              onSearch={setProductSearch}
               onChange={(val) => handleAddProductToCart(val)}
-              optionFilterProp="label"
               options={products.map((p: any) => ({
                 label: `${p.name || "Product"} ${p.sku ? `(SKU: ${p.sku})` : ""} - Buy Price: ৳${p.purchasePrice || 0}`,
                 value: p.id,
