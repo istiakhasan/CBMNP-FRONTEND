@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Table,
   Button,
@@ -33,8 +33,16 @@ export default function StockAdjustmentsPage() {
 
   const { data, isLoading, refetch } = useGetAdjustmentsQuery(undefined);
   const { data: warehousesData } = useLoadAllWarehouseQuery(undefined);
+
+  const [productSearchTerm, setProductSearchTerm] = useState("");
+  const [debouncedProductSearchTerm, setDebouncedProductSearchTerm] = useState("");
+  useEffect(() => {
+    const handler = setTimeout(() => setDebouncedProductSearchTerm(productSearchTerm), 300);
+    return () => clearTimeout(handler);
+  }, [productSearchTerm]);
   const { data: productsData } = useGetAllProductQuery({
-    limit:"1000"
+    searchTerm: debouncedProductSearchTerm,
+    limit: "100",
   });
 
   const [createAdjustment, { isLoading: isCreating }] = useCreateAdjustmentMutation();
@@ -303,7 +311,8 @@ export default function StockAdjustmentsPage() {
       placeholder="Select product"
       showSearch
       allowClear
-      optionFilterProp="label"
+      filterOption={false}
+      onSearch={setProductSearchTerm}
       popupMatchSelectWidth={false}
       className="w-full"
       options={products.map((p: any) => {
