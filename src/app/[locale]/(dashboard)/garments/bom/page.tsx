@@ -480,11 +480,10 @@ function GarmentsBomContent() {
             </Button>
 
             {canCreateBom && (
-              <Tooltip title={approved ? "Approved BOM is locked to protect inventory and PO calculations" : "Edit BOM"}>
+              <Tooltip title={approved ? "Approved BOM — quantity/material changes are blocked once material has been issued against it" : "Edit BOM"}>
                 <Button
                   size="small"
                   icon={<EditOutlined />}
-                  disabled={approved}
                   onClick={() => handleOpenEditModal(record.id)}
                 >
                   Edit
@@ -523,6 +522,7 @@ function GarmentsBomContent() {
             {canCreateBom && (
               <Popconfirm
                 title="Delete this BOM?"
+                description="Blocked automatically if material has been issued or a PO is linked to it."
                 onConfirm={() => handleDelete(record.id)}
                 okText="Yes"
                 cancelText="No"

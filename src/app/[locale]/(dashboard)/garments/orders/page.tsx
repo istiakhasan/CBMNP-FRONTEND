@@ -391,6 +391,7 @@ export default function BuyerOrdersPage() {
           {canDeleteOrders && (
             <Popconfirm
               title="Are you sure you want to delete this order/sample?"
+              description="Blocked automatically if BOMs or Purchase Orders are linked to it."
               onConfirm={() => handleDelete(record.id)}
               okText="Yes"
               cancelText="No"

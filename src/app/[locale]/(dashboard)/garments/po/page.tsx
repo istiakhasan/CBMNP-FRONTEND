@@ -66,6 +66,7 @@ function GarmentsPoContent() {
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
   const [selectedBom, setSelectedBom] = useState<any>(null);
   const [editingPoId, setEditingPoId] = useState<string | null>(null);
+  const [editingPo, setEditingPo] = useState<any>(null);
 
   const [form] = Form.useForm();
 
@@ -154,6 +155,7 @@ function GarmentsPoContent() {
 
   const handleOpenModal = () => {
     setEditingPoId(null);
+    setEditingPo(null);
     form.resetFields();
     setSelectedOrder(null);
     setSelectedBom(null);
@@ -183,8 +185,8 @@ function GarmentsPoContent() {
   };
 
   const handleEdit = (po: any) => {
-    if (po.status !== "draft") return;
     setEditingPoId(po.id);
+    setEditingPo(po);
     setSelectedOrder(ordersList.find((order: any) => order.id === po.orderId) || null);
     setSelectedBom(bomsList.find((bom: any) => bom.id === po.bomId) || null);
     form.setFieldsValue({
@@ -198,6 +200,17 @@ function GarmentsPoContent() {
     });
     setIsModalOpen(true);
   };
+
+  // Buyer Order / BOM dropdowns can only show a selected label once their
+  // (separately-loaded) option lists have arrived. Re-apply the edited PO's
+  // orderId/bomId whenever those lists change so the dropdowns never end up
+  // stuck showing a blank placeholder because of load-order timing.
+  useEffect(() => {
+    if (!editingPo) return;
+    form.setFieldsValue({ orderId: editingPo.orderId, bomId: editingPo.bomId });
+    setSelectedOrder(ordersList.find((order: any) => order.id === editingPo.orderId) || null);
+    setSelectedBom(bomsList.find((bom: any) => bom.id === editingPo.bomId) || null);
+  }, [ordersList, bomsList, editingPo]);
 
   useEffect(() => {
     if (preSelectedOrderId && ordersList.length > 0 && !isModalOpen) {
@@ -231,6 +244,7 @@ function GarmentsPoContent() {
       }
       setIsModalOpen(false);
       setEditingPoId(null);
+      setEditingPo(null);
       form.resetFields();
       refetch();
     } catch (err: any) {
@@ -315,8 +329,8 @@ function GarmentsPoContent() {
       key: "actions",
       render: (_: any, record: any) => (
         <Space size="small">
-          {record.status === "draft" && canCreatePo && (
-            <Tooltip title="Edit Draft Purchase Order">
+          {canCreatePo && (
+            <Tooltip title="Edit Purchase Order">
               <Button size="small" icon={<EditOutlined />} onClick={() => handleEdit(record)}>
                 Edit
               </Button>
@@ -365,9 +379,10 @@ function GarmentsPoContent() {
             </Tooltip>
           </Link>
 
-          {record.status === "draft" && canCreatePo && (
+          {canCreatePo && (
             <Popconfirm
-              title="Delete this draft PO?"
+              title="Delete this PO?"
+              description="Blocked automatically if goods have already been received against it."
               onConfirm={() => handleDelete(record.id)}
               okText="Yes"
               cancelText="No"
@@ -463,7 +478,7 @@ function GarmentsPoContent() {
         title={
           <div className="flex items-center gap-2 text-purple-900">
             <BarcodeOutlined className="text-purple-600 text-lg" />
-            <span>{editingPoId ? "Edit Draft Purchase Order" : "Create Garments Purchase Order (Fabric, Trims & Accessories)"}</span>
+            <span>{editingPoId ? "Edit Purchase Order" : "Create Garments Purchase Order (Fabric, Trims & Accessories)"}</span>
           </div>
         }
         open={isModalOpen}
@@ -626,6 +641,11 @@ function GarmentsPoContent() {
                           name={[name, "quantity"]}
                           label="Order Qty"
                           rules={[{ required: true }]}
+                          extra={
+                            Number(form.getFieldValue(["items", name, "receivedQty"]) || 0) > 0
+                              ? `Received: ${form.getFieldValue(["items", name, "receivedQty"])} (qty can't go below this)`
+                              : undefined
+                          }
                         >
                           <InputNumber min={0.1} className="w-full" />
                         </Form.Item>
@@ -681,7 +701,7 @@ function GarmentsPoContent() {
           <div className="flex justify-end gap-2 mt-4">
             <Button onClick={() => setIsModalOpen(false)}>Cancel</Button>
             <Button type="primary" htmlType="submit" loading={isCreating || isUpdating} className="bg-purple-600">
-              {editingPoId ? "Update Draft PO" : "Save Draft PO"}
+              {editingPoId ? "Update PO" : "Save Draft PO"}
             </Button>
           </div>
         </Form>
