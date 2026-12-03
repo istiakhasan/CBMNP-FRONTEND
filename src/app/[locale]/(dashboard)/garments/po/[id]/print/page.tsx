@@ -181,11 +181,11 @@ export default function GarmentsPoPrintPage() {
             <h3 className="text-xs font-bold uppercase text-gray-500 mb-2">ORDER & DELIVERY TERMS</h3>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <span className="text-gray-500">Delivery Date:</span>
-              <span className="font-semibold">{po.deliveryDate || po.expectedDeliveryDate ? dayjs(po.deliveryDate || po.expectedDeliveryDate).format("DD MMM, YYYY") : "ASAP"}</span>
+              <span className="font-semibold">{po.deliveryDate ? dayjs(po.deliveryDate).format("DD MMM, YYYY") : "ASAP"}</span>
               <span className="text-gray-500">Payment Terms:</span>
-              <span className="font-semibold">{po.shippingTerms || po.paymentTerms || "30 Days Net"}</span>
+              <span className="font-semibold">{po.shippingTerms || "30 Days Net"}</span>
               <span className="text-gray-500">Delivery Terms:</span>
-              <span className="font-semibold">{po.shippingMethod || po.deliveryTerms || "Ex-Factory"}</span>
+              <span className="font-semibold">{po.shippingMethod || "Ex-Factory"}</span>
               <span className="text-gray-500">Approval Status:</span>
               <span className="font-bold uppercase text-purple-700">{(po.status || "draft").replace("_", " ")}</span>
             </div>

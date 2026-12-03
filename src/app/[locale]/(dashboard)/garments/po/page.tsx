@@ -160,9 +160,9 @@ function GarmentsPoContent() {
 
     form.setFieldsValue({
       currency: "BDT",
-      paymentTerms: "30 Days Net",
-      deliveryTerms: "FOB Factory",
-      expectedDeliveryDate: dayjs().add(15, "day"),
+      shippingTerms: "30 Days Net",
+      shippingMethod: "FOB Factory",
+      deliveryDate: dayjs().add(15, "day"),
       items: [
         {
           itemCategory: "FABRICS",
@@ -189,7 +189,7 @@ function GarmentsPoContent() {
     setSelectedBom(bomsList.find((bom: any) => bom.id === po.bomId) || null);
     form.setFieldsValue({
       ...po,
-      expectedDeliveryDate: po.expectedDeliveryDate || po.deliveryDate ? dayjs(po.expectedDeliveryDate || po.deliveryDate) : null,
+      deliveryDate: po.deliveryDate ? dayjs(po.deliveryDate) : null,
       items: (po.items || []).map((item: any) => ({
         ...item,
         quantity: Number(item.quantity ?? item.qty ?? 0),
@@ -217,8 +217,8 @@ function GarmentsPoContent() {
           unitCost: Number(item.unitPrice ?? item.unitCost ?? item.price ?? 0),
           unitPrice: Number(item.unitPrice ?? item.unitCost ?? item.price ?? 0),
         })),
-        expectedDeliveryDate: values.expectedDeliveryDate
-          ? values.expectedDeliveryDate.toISOString()
+        deliveryDate: values.deliveryDate
+          ? values.deliveryDate.toISOString()
           : null,
       };
 
@@ -292,7 +292,7 @@ function GarmentsPoContent() {
       dataIndex: "deliveryDate",
       key: "deliveryDate",
       render: (_: any, record: any) => {
-        const date = record.deliveryDate || record.expectedDeliveryDate;
+        const date = record.deliveryDate;
         return date ? dayjs(date).format("YYYY-MM-DD") : "-";
       },
     },
@@ -545,15 +545,15 @@ function GarmentsPoContent() {
               <Input placeholder="e.g. sales@apexspinning.com / +88017..." />
             </Form.Item>
 
-            <Form.Item name="expectedDeliveryDate" label="Expected Mill Delivery Date">
+            <Form.Item name="deliveryDate" label="Expected Mill Delivery Date">
               <DatePicker className="w-full" />
             </Form.Item>
 
-            <Form.Item name="paymentTerms" label="Payment Terms">
+            <Form.Item name="shippingTerms" label="Payment Terms">
               <Input placeholder="e.g. LC at Sight / 30 Days Net" />
             </Form.Item>
 
-            <Form.Item name="deliveryTerms" label="Delivery Terms">
+            <Form.Item name="shippingMethod" label="Delivery Terms">
               <Input placeholder="e.g. Ex-Mill / Delivered to Factory" />
             </Form.Item>
 
