@@ -229,9 +229,9 @@ export default function GarmentsPoPrintPage() {
         </div>
 
         {/* Remarks / Terms */}
-        {po.remarks && (
+        {po.comments && (
           <div className="mb-8 p-3 bg-gray-50 rounded border text-xs text-gray-700">
-            <strong>Quality & Inspection Note:</strong> {po.remarks}
+            <strong>Quality & Inspection Note:</strong> {po.comments}
           </div>
         )}
 

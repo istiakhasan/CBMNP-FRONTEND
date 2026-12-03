@@ -114,14 +114,14 @@ function GarmentsPoContent() {
         orderId,
         bomId: matchedBom.id,
         items: mappedItems,
-        remarks: `Auto-generated from BOM: ${matchedBom.styleNo || matchedBom.bomNumber} for Buyer Order: ${foundOrder?.orderNo || ""} (${foundOrder?.buyerName || ""})`,
+        comments: `Auto-generated from BOM: ${matchedBom.styleNo || matchedBom.bomNumber} for Buyer Order: ${foundOrder?.orderNo || ""} (${foundOrder?.buyerName || ""})`,
       });
       message.success(`Connected to BOM: Loaded ${mappedItems.length} materials for Order ${foundOrder?.orderNo}`);
     } else {
       setSelectedBom(null);
       form.setFieldsValue({
         orderId,
-        remarks: `Purchase Order for Buyer Order: ${foundOrder?.orderNo || ""} (${foundOrder?.buyerName || ""}) - Style: ${foundOrder?.styleName || ""}`,
+        comments: `Purchase Order for Buyer Order: ${foundOrder?.orderNo || ""} (${foundOrder?.buyerName || ""}) - Style: ${foundOrder?.styleName || ""}`,
       });
       message.info(`Selected Order ${foundOrder?.orderNo}. (No BOM found yet - you can enter items manually).`);
     }
@@ -147,7 +147,7 @@ function GarmentsPoContent() {
         orderId: matchedBom.orderId || matchedBom.buyerOrderId || undefined,
         bomId,
         items: mappedItems,
-        remarks: `Auto-generated from BOM: ${matchedBom.styleNo || matchedBom.bomNumber} for Buyer: ${matchedBom.buyerOrder?.buyerName || foundOrder?.buyerName || "General"}`,
+        comments: `Auto-generated from BOM: ${matchedBom.styleNo || matchedBom.bomNumber} for Buyer: ${matchedBom.buyerOrder?.buyerName || foundOrder?.buyerName || "General"}`,
       });
       message.success(`Loaded ${mappedItems.length} items from BOM ${matchedBom.styleNo || matchedBom.bomNumber}`);
     }
@@ -285,7 +285,7 @@ function GarmentsPoContent() {
       render: (name: string, record: any) => (
         <div>
           <div className="font-semibold text-gray-900">{name}</div>
-          <div className="text-xs text-gray-500">{record.supplierContact || "Direct Mill"}</div>
+          <div className="text-xs text-gray-500">{record.supplierDetails || "Direct Mill"}</div>
         </div>
       ),
     },
@@ -556,7 +556,7 @@ function GarmentsPoContent() {
               <Input placeholder="e.g. Apex Spinning & Knitting Mills" />
             </Form.Item>
 
-            <Form.Item name="supplierContact" label="Supplier Contact / Email">
+            <Form.Item name="supplierDetails" label="Supplier Contact / Email">
               <Input placeholder="e.g. sales@apexspinning.com / +88017..." />
             </Form.Item>
 
@@ -694,7 +694,7 @@ function GarmentsPoContent() {
             )}
           </Form.List>
 
-          <Form.Item name="remarks" label="Terms & Quality Specifications" className="mt-4">
+          <Form.Item name="comments" label="Terms & Quality Specifications" className="mt-4">
             <Input.TextArea rows={2} placeholder="Add color matching tolerances, lab dip approvals, shrinkage limits..." />
           </Form.Item>
 
